@@ -243,7 +243,7 @@ export default function AdminLayout() {
       {/* Sidebar */}
       <aside
         className={clsx(
-          "w-64 bg-gradient-to-b from-[#6B1391] via-[#570F78] to-[#3B0954] text-white flex flex-col fixed inset-y-0 left-0 z-50 transition-transform duration-200 md:relative md:translate-x-0 print:hidden",
+          "w-64 bg-linear-to-b from-[#6B1391] via-[#570F78] to-[#3B0954] text-white flex flex-col fixed inset-y-0 left-0 z-50 transition-transform duration-200 md:relative md:translate-x-0 print:hidden",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >

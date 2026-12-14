@@ -36,7 +36,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#F5F1FA] flex flex-col lg:flex-row">
       {/* Left Royal Purple Brand Panel */}
-      <div className="lg:w-[46%] bg-gradient-to-br from-[#7A16A6] via-[#5B0F7E] to-[#34074B] text-white p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+      <div className="lg:w-[46%] bg-linear-to-br from-[#7A16A6] via-[#5B0F7E] to-[#34074B] text-white p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.08]"
           style={{
