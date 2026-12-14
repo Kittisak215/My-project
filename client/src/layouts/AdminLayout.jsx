@@ -20,6 +20,7 @@ import useAuthStore from "../store/authStore";
 import api from "../lib/axios";
 import { getSocket } from "../lib/socket";
 import clsx from "clsx";
+import BrandLogo from "../components/ui/BrandLogo";
 
 const navItems = [
   { to: "/admin", label: "หน้าหลัก", icon: LayoutDashboard, end: true },
@@ -248,19 +249,13 @@ export default function AdminLayout() {
       >
         <div className="h-16 flex items-center gap-3 px-5 border-b border-white/15 shrink-0">
           <div className="p-1 rounded-lg bg-white/15 border border-white/20 shrink-0">
-            <img
-              src="/logo.png"
-              alt="ตรามหาวิทยาลัยราชภัฏบุรีรัมย์"
-              width={32}
-              height={32}
-              className="h-8 w-8 object-contain"
-            />
+            <BrandLogo size={32} className="h-8 w-8 object-contain" />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-bold text-white leading-tight truncate" translate="no">
               V-Maintenance
             </p>
-            <p className="text-[11px] text-purple-200/80 truncate">มหาวิทยาลัยราชภัฏบุรีรัมย์</p>
+            <p className="text-[11px] text-purple-200/80 truncate">สำหรับผู้ดูแลระบบ</p>
           </div>
         </div>
 
@@ -323,10 +318,10 @@ export default function AdminLayout() {
             </button>
             <div className="hidden sm:block min-w-0">
               <p className="text-sm font-semibold text-slate-900 truncate">
-                ระบบบริหารซ่อมบำรุงหน่วยยานพาหนะ
+                ระบบบริหารซ่อมบำรุงยานพาหนะ
               </p>
-              <p className="text-xs text-[#8A1ABA]/80 truncate">
-                มหาวิทยาลัยราชภัฏบุรีรัมย์
+              <p className="text-xs text-[#8A1ABA]/80 truncate" translate="no">
+                Fleet Maintenance Management
               </p>
             </div>
           </div>

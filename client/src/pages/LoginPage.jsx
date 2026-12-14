@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import BrandLogo from "../components/ui/BrandLogo";
 import { User, Lock, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import api from "../lib/axios";
@@ -47,20 +48,14 @@ export default function LoginPage() {
 
         <div className="relative z-10 flex items-center gap-3.5">
           <div className="p-1.5 rounded-xl bg-white/15 border border-white/20 backdrop-blur-xs">
-            <img
-              src="/logo.png"
-              alt="ตรามหาวิทยาลัยราชภัฏบุรีรัมย์"
-              width={40}
-              height={40}
-              className="w-10 h-10 object-contain"
-            />
+            <BrandLogo size={40} className="w-10 h-10 object-contain" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-white leading-tight">
-              มหาวิทยาลัยราชภัฏบุรีรัมย์
+            <p className="text-sm font-semibold text-white leading-tight" translate="no">
+              V-Maintenance
             </p>
             <p className="text-xs text-purple-200/85" translate="no">
-              Buriram Rajabhat University
+              Fleet Maintenance System
             </p>
           </div>
         </div>
@@ -68,7 +63,7 @@ export default function LoginPage() {
         <div className="relative z-10 my-10 lg:my-0 max-w-md">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-medium text-purple-50 mb-5">
             <ShieldCheck size={14} className="text-purple-200" aria-hidden="true" />
-            <span translate="no">V-Maintenance</span>
+            <span>Fleet Management Portal</span>
           </div>
           <h1 className="text-2xl lg:text-4xl font-bold tracking-tight leading-snug text-balance">
             ระบบบริหารซ่อมบำรุงยานพาหนะ

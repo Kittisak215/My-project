@@ -3,6 +3,7 @@ import { LayoutDashboard, FileText, Car, LogOut, Menu } from "lucide-react";
 import { useState } from "react";
 import useAuthStore from "../store/authStore";
 import clsx from "clsx";
+import BrandLogo from "../components/ui/BrandLogo";
 
 const navItems = [
   { to: "/executive", label: "ภาพรวมผู้บริหาร", icon: LayoutDashboard, end: true },
@@ -33,13 +34,7 @@ export default function ExecutiveLayout() {
       >
         <div className="h-16 flex items-center gap-3 px-5 border-b border-white/15 shrink-0">
           <div className="p-1 rounded-lg bg-white/15 border border-white/20 shrink-0">
-            <img
-              src="/logo.png"
-              alt="ตรามหาวิทยาลัยราชภัฏบุรีรัมย์"
-              width={32}
-              height={32}
-              className="h-8 w-8 object-contain"
-            />
+            <BrandLogo size={32} className="h-8 w-8 object-contain" />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-bold text-white leading-tight truncate" translate="no">
@@ -104,10 +99,10 @@ export default function ExecutiveLayout() {
             </button>
             <div className="hidden sm:block min-w-0">
               <p className="text-sm font-semibold text-slate-900 truncate">
-                ระบบบริหารซ่อมบำรุงหน่วยยานพาหนะ
+                ระบบบริหารซ่อมบำรุงยานพาหนะ
               </p>
-              <p className="text-xs text-[#8A1ABA]/80 truncate">
-                มหาวิทยาลัยราชภัฏบุรีรัมย์
+              <p className="text-xs text-[#8A1ABA]/80 truncate" translate="no">
+                Fleet Maintenance Management
               </p>
             </div>
           </div>

@@ -35,7 +35,7 @@
 
 ```text
 ├── client/
-│   ├── public/                # Static assets (logo.png)
+│   ├── public/                # Static assets (logo.svg)
 │   └── src/
 │       ├── components/
 │       │   ├── ui/            # Reusable UI primitives (Modal, Skeleton, StatusBadge)
