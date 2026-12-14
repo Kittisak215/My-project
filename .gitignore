@@ -29,3 +29,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# AI Agent Skills (keep local only)
+.agents/
+skills-lock.json
