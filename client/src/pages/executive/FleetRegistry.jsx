@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import clsx from "clsx";
-import Skeleton from "../../components/Skeleton";
+import Skeleton from "../../components/ui/Skeleton";
 import { formatPhone } from "../../utils/format";
 
 const FleetStatusPill = ({ vehicle }) => {

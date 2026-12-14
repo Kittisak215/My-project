@@ -2,20 +2,11 @@ import { useEffect, useState, useCallback } from "react";
 import { Search, Bell, CheckCircle2 } from "lucide-react";
 import api from "../../lib/axios";
 import { toast } from "react-toastify";
-import Skeleton from "../../components/Skeleton";
-import StatusBadge from "../../components/StatusBadge";
-import Modal from "../../components/Modal";
+import Skeleton from "../../components/ui/Skeleton";
+import StatusBadge from "../../components/ui/StatusBadge";
+import Modal from "../../components/ui/Modal";
 import clsx from "clsx";
-
-const alertTypeMap = {
-  OIL_CHANGE: "เปลี่ยนถ่ายน้ำมันเครื่อง",
-  TIRE_CHANGE: "เปลี่ยนยาง",
-  GENERAL: "ซ่อมทั่วไป",
-  MAINTENANCE: "บำรุงรักษาตามระยะ",
-  EMERGENCY: "ซ่อมฉุกเฉิน",
-  INSPECTION: "ตรวจสภาพรถ",
-  OTHER: "อื่นๆ",
-};
+import { ALERT_TYPE_LABELS as alertTypeMap } from "../../constants/labels";
 
 export default function AlertsPage() {
   const [alerts, setAlerts] = useState([]);

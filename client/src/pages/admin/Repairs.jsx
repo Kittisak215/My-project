@@ -7,16 +7,11 @@ import { useForm, Controller } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import clsx from "clsx";
-import Skeleton from "../../components/Skeleton";
-import StatusBadge from "../../components/StatusBadge";
-import Modal from "../../components/Modal";
-import { formatPhone } from "../../utils/format";
-
-const repairTypeMap = {
-  GENERAL: { label: "ซ่อมทั่วไป", cls: "bg-slate-100 text-slate-700 border-slate-200/80" },
-  MAINTENANCE: { label: "บำรุงรักษาตามระยะ", cls: "bg-emerald-50 text-emerald-700 border-emerald-200/80" },
-  EMERGENCY: { label: "ซ่อมฉุกเฉิน", cls: "bg-red-50 text-red-700 border-red-200/80" },
-};
+import Skeleton from "../../components/ui/Skeleton";
+import StatusBadge from "../../components/ui/StatusBadge";
+import Modal from "../../components/ui/Modal";
+import { formatPhone, formatDate } from "../../utils/format";
+import { REPAIR_TYPE_BADGES as repairTypeMap } from "../../constants/labels";
 
 const RepairTypeBadge = ({ type }) => {
   const info = repairTypeMap[type] || {
@@ -28,17 +23,6 @@ const RepairTypeBadge = ({ type }) => {
       {info.label}
     </span>
   );
-};
-
-const formatDate = (dateStr) => {
-  if (!dateStr) return "-";
-  const d = new Date(dateStr);
-  if (isNaN(d)) return "-";
-  return new Intl.DateTimeFormat("th-TH", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(d);
 };
 
 export default function RepairsPage() {

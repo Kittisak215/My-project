@@ -4,10 +4,6 @@ node_modules
 
 /generated/prisma
 
-# Uploads directory
-/uploads/*
-!/uploads/.gitkeep
-
 # Local logs
 *.log
 overdue_log.txt

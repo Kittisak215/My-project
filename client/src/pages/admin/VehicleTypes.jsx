@@ -4,8 +4,8 @@ import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import clsx from "clsx";
 import { Plus, Trash2, AlertTriangle } from "lucide-react";
-import Modal from "../../components/Modal";
-import Skeleton from "../../components/Skeleton";
+import Modal from "../../components/ui/Modal";
+import Skeleton from "../../components/ui/Skeleton";
 
 export default function VehicleTypesPage() {
   const [types, setTypes] = useState([]);

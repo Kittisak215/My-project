@@ -1,97 +1,122 @@
 # V-Maintenance (ระบบบริหารซ่อมบำรุงยานพาหนะ)
 
-ระบบเว็บแอปพลิเคชันสำหรับบริหารจัดการและติดตามสถานะการซ่อมบำรุงยานพาหนะขององค์กรแบบครบวงจร ช่วยแจ้งเตือนรอบการบำรุงรักษา (เปลี่ยนน้ำมันเครื่อง, เปลี่ยนยาง) และบันทึกประวัติการส่งซ่อมพร้อมแนบหลักฐานใบเสร็จ
+ระบบเว็บแอปพลิเคชันสำหรับบริหารจัดการและติดตามสถานะการซ่อมบำรุงยานพาหนะขององค์กรแบบครบวงจร ช่วยแจ้งเตือนรอบการบำรุงรักษา (เปลี่ยนถ่ายน้ำมันเครื่อง, เปลี่ยนยาง) ติดตามค่าใช้จ่ายสำหรับผู้บริหาร และบันทึกประวัติการส่งซ่อมพร้อมแนบหลักฐานใบเสร็จ
 
 ---
 
-## 🚀 ฟีเจอร์หลัก (Features)
-- **Dashboard สรุปข้อมูลภาพรวม**: แสดงจำนวนรถพร้อมใช้งาน, รถที่อยู่ระหว่างซ่อม, รายการขอซ่อมรออนุมัติ และสถิติค่าใช้จ่ายในการซ่อมบำรุง
-- **จัดการข้อมูลยานพาหนะ (Vehicle Management)**: บันทึกประวัติ รายละเอียดรถ เลขไมล์ และสถานะของรถแต่ละคัน
-- **ระบบแจ้งเตือนการบำรุงรักษา (Maintenance Alerts)**: แจ้งเตือนอัตโนมัติเมื่อครบกำหนดระยะทางสำหรับการเปลี่ยนถ่ายน้ำมันเครื่องหรือเปลี่ยนยาง
-- **แจ้งซ่อมและติดตามสถานะ (Repair Requests)**: คนขับสามารถแจ้งซ่อม ระบุปัญหา อัปโหลดรูปภาพใบเสร็จ และส่งให้ผู้ดูแลระบบ (Admin) ตรวจสอบและอนุมัติ
-- **จัดการข้อมูลคนขับและอู่บริการ (Driver & Garage Management)**: รวบรวมรายชื่อผู้ขับขี่และอู่ซ่อมบำรุงพร้อมความเชี่ยวชาญเฉพาะทาง
+## ฟีเจอร์หลัก (Features)
+- **Admin Dashboard & Management**: ภาพรวมรถพร้อมใช้งาน/กำลังซ่อม, จัดการยานพาหนะ, ประเภทรถ, พนักงานขับรถ, อู่ซ่อม, ผู้ใช้งาน, การแจ้งเตือน และรายการซ่อมบำรุง
+- **Executive Analytics & Reports**: แดชบอร์ดกราฟเปรียบเทียบค่าใช้จ่ายรายเดือน/รายปี (Recharts), สัดส่วนความพร้อมยานพาหนะ, รายงานค่าใช้จ่าย และทะเบียนยานพาหนะ
+- **Driver Portal**: บันทึกเลขไมล์ประจำวันพร้อมคาดการณ์รอบบำรุงรักษา, แจ้งซ่อมและอัปโหลดใบเสร็จขึ้น Cloudinary, ติดตามสถานะการซ่อม และแจ้งเตือนแบบเรียลไทม์ผ่าน Socket.IO
+- **ระบบแจ้งเตือนการบำรุงรักษา (Maintenance Alerts)**: คำนวณและแจ้งเตือนอัตโนมัติเมื่อใกล้ถึงหรือเลยกำหนดระยะทางเปลี่ยนน้ำมันเครื่อง/เปลี่ยนยาง
 
 ---
 
-## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
+## เทคโนโลยีที่ใช้ (Tech Stack)
 
-### **Frontend (Client)**
-- **Core**: React 19 + Vite
+### Frontend (`client/`)
+- **Core**: React 19 + Vite 7
 - **Styling**: Tailwind CSS v4
-- **State Management**: Zustand
-- **Form Handling**: React Hook Form
-- **Routing**: React Router DOM v7
-- **Alerts**: React Toastify
+- **State & Forms**: Zustand, React Hook Form
+- **Routing & Data Viz**: React Router DOM v7, Recharts
+- **Real-time & Alerts**: Socket.IO Client, React Toastify
+- **Testing & Linting**: Vitest, ESLint 9
 
-### **Backend (Server)**
-- **Core**: Node.js + Express
-- **Database ORM**: Prisma ORM
-- **Database**: PostgreSQL
-- **Authentication**: JWT (JSON Web Tokens) & bcryptjs (Hashing)
-- **File Upload**: Multer
+### Backend (`server/`)
+- **Core**: Node.js + Express 4
+- **Database & ORM**: PostgreSQL + Prisma ORM 7 (`@prisma/adapter-pg`)
+- **Authentication**: JWT (JSON Web Tokens) & bcryptjs
+- **Real-time**: Socket.IO
+- **File Upload**: Multer + Cloudinary (`multer-storage-cloudinary`)
 
 ---
 
-## 📦 วิธีการติดตั้งและรันในเครื่อง (Setup & Installation)
+## โครงสร้างโปรเจกต์ (Project Structure)
 
-### **สิ่งที่ต้องเตรียม (Prerequisites)**
+```text
+├── client/
+│   ├── public/                # Static assets (logo.png)
+│   └── src/
+│       ├── components/
+│       │   ├── ui/            # Reusable UI primitives (Modal, Skeleton, StatusBadge)
+│       │   └── maintenance/   # Domain components (MaintenanceForecastCard)
+│       ├── constants/         # Shared label & badge maps
+│       ├── layouts/           # Role-based layouts (Admin, Executive, Driver)
+│       ├── lib/               # Axios & Socket.IO clients
+│       ├── pages/             # Route pages grouped by role (admin, executive, driver)
+│       ├── store/             # Zustand auth store
+│       └── utils/             # Shared formatters & Vitest unit tests
+└── server/
+    ├── prisma/                # Prisma schema, migrations, and seed script
+    └── src/
+        ├── controllers/       # Route handlers
+        ├── lib/               # Infrastructure clients (prisma, cloudinary, socket)
+        ├── middleware/        # Auth (JWT/Role) & Cloudinary upload middleware
+        ├── routes/            # Express API routes
+        └── services/          # Business logic services (alert calculation)
+```
+
+---
+
+## วิธีการติดตั้งและรันในเครื่อง (Setup & Installation)
+
+### สิ่งที่ต้องเตรียม (Prerequisites)
 - Node.js (เวอร์ชัน 18 ขึ้นไป)
-- PostgreSQL Database
+- PostgreSQL Database (หรือ Supabase)
+- บัญชี Cloudinary สำหรับจัดเก็บภาพใบเสร็จ
 
----
-
-### **1. ตั้งค่าฝั่ง Backend (Server)**
-1. เข้าไปที่โฟลเดอร์ server:
+### 1. ตั้งค่าฝั่ง Backend (`server/`)
+1. เข้าไปที่โฟลเดอร์ `server` และติดตั้ง dependencies:
    ```bash
    cd server
-   ```
-2. ติดตั้ง Dependencies:
-   ```bash
    npm install
    ```
-3. คัดลอกไฟล์ `.env.example` และเปลี่ยนชื่อเป็น `.env` จากนั้นกรอกข้อมูลการเชื่อมต่อ PostgreSQL:
+2. คัดลอกไฟล์ `server/.env.example` เป็น `server/.env` และกรอกค่าที่จำเป็น:
    ```env
-   DATABASE_URL="postgresql://username:password@localhost:5432/your_database_name?schema=public"
+   DATABASE_URL="postgresql://username:password@localhost:5432/dbname?schema=public"
+   DIRECT_URL="postgresql://username:password@localhost:5432/dbname?schema=public"
    JWT_SECRET="your_jwt_secret_key"
    PORT=5001
+   FRONTEND_URL="http://localhost:5173"
+   CLOUDINARY_CLOUD_NAME="your_cloud_name"
+   CLOUDINARY_API_KEY="your_cloudinary_api_key"
+   CLOUDINARY_API_SECRET="your_cloudinary_api_secret"
    ```
-4. รันคำสั่งสร้างตารางใน Database และสร้างข้อมูลจำลอง (Seed):
+3. รัน Prisma Migration และสร้างข้อมูลทดสอบ (Seed):
    ```bash
-   # สร้างตารางข้อมูลผ่าน Script
-   node prisma/setup_db.js
-   
-   # หรือรันผ่าน Prisma
-   npx prisma migrate dev
-   
-   # ใส่ข้อมูลตัวอย่างสำหรับทดสอบระบบ
-   node prisma/seed.js
+   npm run db:generate
+   npm run db:migrate
+   npm run db:seed
    ```
-5. รันเซิร์ฟเวอร์สำหรับพัฒนา:
+4. รันเซิร์ฟเวอร์สำหรับพัฒนา:
    ```bash
    npm run dev
    ```
 
----
-
-### **2. ตั้งค่าฝั่ง Frontend (Client)**
-1. เข้าไปที่โฟลเดอร์ client:
+### 2. ตั้งค่าฝั่ง Frontend (`client/`)
+1. เข้าไปที่โฟลเดอร์ `client` และติดตั้ง dependencies:
    ```bash
    cd ../client
-   ```
-2. ติดตั้ง Dependencies:
-   ```bash
    npm install
    ```
-3. รันระบบหน้าบ้าน:
+2. รันระบบหน้าบ้าน:
    ```bash
    npm run dev
    ```
-   ระบบจะทำงานที่ลิงก์ [http://localhost:5173](http://localhost:5173)
+   เปิดใช้งานได้ที่ http://localhost:5173
+
+### 3. คำสั่งตรวจสอบและทดสอบ (Frontend)
+```bash
+cd client
+npm run lint          # ตรวจสอบโค้ดด้วย ESLint
+npm test -- --run     # รัน Unit Tests ด้วย Vitest
+npm run build         # ทดสอบ Production Build
+```
 
 ---
 
-## 🔑 บัญชีเข้าใช้งานสำหรับทดสอบ (Test Accounts)
-สามารถใช้บัญชีเริ่มต้นในการเข้าสู่ระบบเพื่อทดสอบระบบได้ดังนี้ (กำหนดจาก `seed.js`):
-- **Admin**: Username: `Admin` | Password: `123456`
-- **Executive**: Username: `Exec` | Password: `123456`
-- **Driver**: Username: `Driver` | Password: `123456`
+## บัญชีเข้าใช้งานสำหรับทดสอบ (Test Accounts)
+กำหนดจาก `server/prisma/seed.js`:
+- **Admin**: Username `Admin` | Password `123456`
+- **Executive**: Username `Exec` | Password `123456`
+- **Driver**: Username `Driver` | Password `123456`

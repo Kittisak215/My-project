@@ -19,9 +19,9 @@ import {
   Legend,
   Cell,
 } from "recharts";
-import StatusBadge from "../../components/StatusBadge";
-import Modal from "../../components/Modal";
-import Skeleton from "../../components/Skeleton";
+import StatusBadge from "../../components/ui/StatusBadge";
+import Modal from "../../components/ui/Modal";
+import Skeleton from "../../components/ui/Skeleton";
 import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import clsx from "clsx";

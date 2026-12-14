@@ -1,31 +1,25 @@
 require('dotenv').config();
+const http = require('http');
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
-const path = require('path');
 
+const socketIO = require('./lib/socket');
 const authRoutes = require('./routes/auth.routes');
 const vehicleRoutes = require('./routes/vehicle.routes');
+const vehicleTypeRoutes = require('./routes/vehicleType.routes');
 const driverRoutes = require('./routes/driver.routes');
 const garageRoutes = require('./routes/garage.routes');
 const repairRoutes = require('./routes/repair.routes');
 const alertRoutes = require('./routes/alert.routes');
 const mileageRoutes = require('./routes/mileage.routes');
 const reportRoutes = require('./routes/report.routes');
-const uploadRoutes = require('./routes/upload.routes');
 const userRoutes = require('./routes/user.routes');
 const notificationRoutes = require('./routes/notification.routes');
 
-const http = require('http');
-const socketIO = require('./socket');
-
 const app = express();
 const server = http.createServer(app);
-const io = socketIO.init(server);
-
-// Initialize cron jobs
-const { initCron } = require('./cron');
-initCron();
+socketIO.init(server);
 
 const PORT = process.env.PORT || 5000;
 
@@ -43,26 +37,24 @@ app.use(cors({
             callback(new Error('Not allowed by CORS'));
         }
     },
-    credentials: true 
+    credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/vehicles', vehicleRoutes);
+app.use('/api/vehicle-types', vehicleTypeRoutes);
 app.use('/api/drivers', driverRoutes);
 app.use('/api/garages', garageRoutes);
 app.use('/api/repairs', repairRoutes);
 app.use('/api/alerts', alertRoutes);
 app.use('/api/mileage', mileageRoutes);
 app.use('/api/reports', reportRoutes);
-app.use('/api/uploads', uploadRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/notifications', notificationRoutes);
-app.use('/api/vehicle-types', require('./routes/vehicleType.routes'));
 
 // Health check
 app.get('/api/health', (req, res) => {

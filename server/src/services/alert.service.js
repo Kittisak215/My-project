@@ -98,7 +98,7 @@ async function checkAndCreateMaintenanceAlerts(vehicleId, currentMileage) {
     // ยิง Socket Event ให้ทุก client รับทราบ
     if (createdAlertTypes.length > 0) {
         try {
-            const socketIO = require('../socket');
+            const socketIO = require('../lib/socket');
             socketIO.getIO().emit('new_notification');
         } catch (e) { console.error('Socket emit error', e); }
     }

@@ -13,9 +13,9 @@ import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import useAuthStore from "../../store/authStore";
-import MaintenanceForecastCard from "../../components/MaintenanceForecastCard";
-import StatusBadge from "../../components/StatusBadge";
-import Skeleton from "../../components/Skeleton";
+import MaintenanceForecastCard from "../../components/maintenance/MaintenanceForecastCard";
+import StatusBadge from "../../components/ui/StatusBadge";
+import Skeleton from "../../components/ui/Skeleton";
 import clsx from "clsx";
 
 export default function DriverDashboard() {

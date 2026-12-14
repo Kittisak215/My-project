@@ -4,8 +4,8 @@ import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
-import Skeleton from "../../components/Skeleton";
-import Modal from "../../components/Modal";
+import Skeleton from "../../components/ui/Skeleton";
+import Modal from "../../components/ui/Modal";
 
 const VehicleStatusPill = ({ status, isActive }) => {
   if (isActive === false) {

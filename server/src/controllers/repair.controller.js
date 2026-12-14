@@ -116,7 +116,7 @@ exports.create = async (req, res) => {
         });
 
         try {
-            const socketIO = require('../socket');
+            const socketIO = require('../lib/socket');
             socketIO.getIO().emit('new_notification');
         } catch (e) { console.error('Socket emit error', e); }
 
@@ -272,7 +272,7 @@ exports.updateStatus = async (req, res) => {
         }
 
         try {
-            const socketIO = require('../socket');
+            const socketIO = require('../lib/socket');
             socketIO.getIO().emit('new_notification');
         } catch (e) { console.error('Socket emit error', e); }
 

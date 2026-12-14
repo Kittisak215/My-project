@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import clsx from "clsx";
-import Skeleton from "../../components/Skeleton";
+import Skeleton from "../../components/ui/Skeleton";
 
 const categoryMap = {
   GENERAL: { label: "ซ่อมทั่วไป", bg: "bg-slate-100 text-slate-700 border-slate-200/80" },
