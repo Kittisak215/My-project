@@ -15,7 +15,8 @@ import "react-datepicker/dist/react-datepicker.css";
 import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import useAuthStore from "../../store/authStore";
-import Modal from "../../components/Modal";
+import Modal from "../../components/ui/Modal";
+import { formatDate } from "../../utils/format";
 
 const todayDate = new Date();
 
@@ -188,13 +189,6 @@ export default function MileagePage() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const formatDate = (dateStr) => {
-    if (!dateStr) return "-";
-    const d = new Date(dateStr);
-    if (isNaN(d)) return dateStr;
-    return d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" });
   };
 
   return (

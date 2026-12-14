@@ -12,15 +12,10 @@ import {
 } from "lucide-react";
 import api from "../../lib/axios";
 import { toast } from "react-toastify";
-import Skeleton from "../../components/Skeleton";
-import StatusBadge from "../../components/StatusBadge";
-import { formatPhone } from "../../utils/format";
-
-const repairTypeLabel = {
-  GENERAL: "ซ่อมทั่วไป",
-  EMERGENCY: "ซ่อมฉุกเฉิน",
-  MAINTENANCE: "บำรุงรักษาตามระยะ",
-};
+import Skeleton from "../../components/ui/Skeleton";
+import StatusBadge from "../../components/ui/StatusBadge";
+import { formatPhone, formatDate } from "../../utils/format";
+import { REPAIR_TYPE_LABELS as repairTypeLabel } from "../../constants/labels";
 
 export default function DriverHistoryPage() {
   const [repairs, setRepairs] = useState([]);
@@ -61,13 +56,6 @@ export default function DriverHistoryPage() {
       toast.dismiss(loadingToast);
       toast.error(err.response?.data?.message || "อัปโหลดสลิปไม่สำเร็จ");
     }
-  };
-
-  const formatDate = (dateStr) => {
-    if (!dateStr) return null;
-    const d = new Date(dateStr);
-    if (isNaN(d)) return null;
-    return d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" });
   };
 
   const isOverdueEst = (estimatedEndDate, status) => {

@@ -8,9 +8,9 @@ import {
   Disc,
   X,
 } from "lucide-react";
-import api from "../lib/axios";
+import api from "../../lib/axios";
 import clsx from "clsx";
-import Skeleton from "./Skeleton";
+import Skeleton from "../ui/Skeleton";
 
 const OIL_GRADE_LABEL = {
   MINERAL: "ธรรมดา",

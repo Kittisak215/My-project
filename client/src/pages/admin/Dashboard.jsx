@@ -11,23 +11,12 @@ import {
   ArrowUpRight,
   Banknote,
 } from "lucide-react";
-import StatusBadge from "../../components/StatusBadge";
-import MaintenanceForecastCard from "../../components/MaintenanceForecastCard";
+import StatusBadge from "../../components/ui/StatusBadge";
+import MaintenanceForecastCard from "../../components/maintenance/MaintenanceForecastCard";
 import api from "../../lib/axios";
 import { toast } from "react-toastify";
 import clsx from "clsx";
-
-/* ─── Alert type label mapping ─── */
-const alertTypeLabel = {
-  OIL_CHANGE: "เปลี่ยนถ่ายน้ำมันเครื่อง",
-  TIRE_CHANGE: "เปลี่ยนยาง",
-  GENERAL: "ซ่อมทั่วไป",
-  MAINTENANCE: "บำรุงรักษาตามระยะ",
-  EMERGENCY: "ซ่อมฉุกเฉิน",
-  เปลี่ยนถ่ายน้ำมันเครื่อง: "เปลี่ยนถ่ายน้ำมันเครื่อง",
-  "เปลี่ยนยาง 4 เส้น": "เปลี่ยนยาง",
-  เปลี่ยนยาง: "เปลี่ยนยาง",
-};
+import { ALERT_TYPE_LABELS as alertTypeLabel } from "../../constants/labels";
 
 const dateFormatter = new Intl.DateTimeFormat("th-TH", {
   day: "2-digit",

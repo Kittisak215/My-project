@@ -1,7 +1,6 @@
 const multer = require('multer');
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
-const cloudinary = require('../utils/cloudinary');
-const path = require('path');
+const cloudinary = require('../lib/cloudinary');
 
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,

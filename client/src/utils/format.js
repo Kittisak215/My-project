@@ -21,3 +21,28 @@ export function formatPhone(phone) {
 
   return phone;
 }
+
+/**
+ * Format a date string or Date into Thai short date (e.g., "14 ธ.ค. 2569").
+ */
+export function formatDate(dateInput, fallback = '-') {
+  if (!dateInput) return fallback;
+  const date = new Date(dateInput);
+  if (Number.isNaN(date.getTime())) return fallback;
+
+  return new Intl.DateTimeFormat('th-TH', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
+/**
+ * Format a numeric value as Thai Baht currency (e.g., "฿12,500").
+ */
+export function formatCurrency(amount, fallback = '฿0') {
+  if (amount === null || amount === undefined || amount === '') return fallback;
+  const num = Number(amount);
+  if (Number.isNaN(num)) return fallback;
+  return `฿${num.toLocaleString('th-TH')}`;
+}

@@ -48,7 +48,7 @@ exports.create = async (req, res) => {
         });
         
         try {
-            const socketIO = require('../socket');
+            const socketIO = require('../lib/socket');
             socketIO.getIO().emit('new_notification');
         } catch (e) { console.error('Socket emit error', e); }
         
@@ -96,7 +96,7 @@ exports.update = async (req, res) => {
         });
 
         try {
-            const socketIO = require('../socket');
+            const socketIO = require('../lib/socket');
             socketIO.getIO().emit('new_notification');
         } catch (e) { console.error('Socket emit error', e); }
 
@@ -148,7 +148,7 @@ exports.remind = async (req, res) => {
 
         // ยิง Socket.io ให้ Client รับทราบ
         try {
-            const socketIO = require('../socket');
+            const socketIO = require('../lib/socket');
             const io = socketIO.getIO();
             if (io) {
                 io.emit('maintenance_remind', {
