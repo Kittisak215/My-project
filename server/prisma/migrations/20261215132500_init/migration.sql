@@ -1,93 +1,35 @@
-/*
-  Warnings:
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
 
-  - The values [INACTIVE] on the enum `VehicleStatus` will be removed. If these variants are still used in the database, this will fail.
-  - You are about to drop the `Driver` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `Garage` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `MaintenanceAlert` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `MileageLog` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `RepairRequest` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `User` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `Vehicle` table. If the table is not empty, all the data it contains will be lost.
-
-*/
 -- CreateEnum
-CREATE TYPE "UserRole" AS ENUM ('ADMIN', 'DRIVER', 'VIEWER');
+CREATE TYPE "UserRole" AS ENUM ('ADMIN', 'DRIVER', 'EXECUTIVE');
+
+-- CreateEnum
+CREATE TYPE "VehicleStatus" AS ENUM ('READY', 'IN_REPAIR');
+
+-- CreateEnum
+CREATE TYPE "GarageSpecialization" AS ENUM ('GENERAL', 'ENGINE', 'ELECTRICAL', 'SUSPENSION', 'BODY_PAINT', 'TIRES');
+
+-- CreateEnum
+CREATE TYPE "OilGrade" AS ENUM ('MINERAL', 'SEMI_SYNTHETIC', 'FULLY_SYNTHETIC');
 
 -- CreateEnum
 CREATE TYPE "RepairType" AS ENUM ('GENERAL', 'EMERGENCY', 'MAINTENANCE');
 
 -- CreateEnum
+CREATE TYPE "RepairStatus" AS ENUM ('PENDING', 'IN_PROGRESS', 'AWAITING_APPROVAL', 'APPROVED', 'REJECTED', 'COMPLETED');
+
+-- CreateEnum
 CREATE TYPE "AlertType" AS ENUM ('OIL_CHANGE', 'TIRE_CHANGE', 'INSPECTION', 'OTHER');
-
--- AlterEnum
-BEGIN;
-CREATE TYPE "VehicleStatus_new" AS ENUM ('READY', 'IN_REPAIR');
-ALTER TABLE "public"."Vehicle" ALTER COLUMN "status" DROP DEFAULT;
-ALTER TABLE "vehicles" ALTER COLUMN "status" TYPE "VehicleStatus_new" USING ("status"::text::"VehicleStatus_new");
-ALTER TYPE "VehicleStatus" RENAME TO "VehicleStatus_old";
-ALTER TYPE "VehicleStatus_new" RENAME TO "VehicleStatus";
-DROP TYPE "public"."VehicleStatus_old";
-COMMIT;
-
--- DropForeignKey
-ALTER TABLE "MaintenanceAlert" DROP CONSTRAINT "MaintenanceAlert_vehicleId_fkey";
-
--- DropForeignKey
-ALTER TABLE "MileageLog" DROP CONSTRAINT "MileageLog_driverId_fkey";
-
--- DropForeignKey
-ALTER TABLE "MileageLog" DROP CONSTRAINT "MileageLog_vehicleId_fkey";
-
--- DropForeignKey
-ALTER TABLE "RepairRequest" DROP CONSTRAINT "RepairRequest_garageId_fkey";
-
--- DropForeignKey
-ALTER TABLE "RepairRequest" DROP CONSTRAINT "RepairRequest_reportedById_fkey";
-
--- DropForeignKey
-ALTER TABLE "RepairRequest" DROP CONSTRAINT "RepairRequest_vehicleId_fkey";
-
--- DropForeignKey
-ALTER TABLE "User" DROP CONSTRAINT "User_driverProfileId_fkey";
-
--- DropForeignKey
-ALTER TABLE "Vehicle" DROP CONSTRAINT "Vehicle_driverId_fkey";
-
--- DropTable
-DROP TABLE "Driver";
-
--- DropTable
-DROP TABLE "Garage";
-
--- DropTable
-DROP TABLE "MaintenanceAlert";
-
--- DropTable
-DROP TABLE "MileageLog";
-
--- DropTable
-DROP TABLE "RepairRequest";
-
--- DropTable
-DROP TABLE "User";
-
--- DropTable
-DROP TABLE "Vehicle";
-
--- DropEnum
-DROP TYPE "AlertStatus";
-
--- DropEnum
-DROP TYPE "DriverStatus";
-
--- DropEnum
-DROP TYPE "Role";
 
 -- CreateTable
 CREATE TABLE "vehicle_types" (
     "type_id" SERIAL NOT NULL,
-    "type_name" VARCHAR(100) NOT NULL,
+    "type_name" VARCHAR(50) NOT NULL,
+    "oil_interval_mineral_km" INTEGER NOT NULL DEFAULT 5000,
+    "oil_interval_semi_synthetic_km" INTEGER NOT NULL DEFAULT 7000,
+    "oil_interval_fully_synthetic_km" INTEGER NOT NULL DEFAULT 10000,
+    "tire_change_interval_km" INTEGER NOT NULL DEFAULT 50000,
 
     CONSTRAINT "vehicle_types_pkey" PRIMARY KEY ("type_id")
 );
@@ -95,8 +37,8 @@ CREATE TABLE "vehicle_types" (
 -- CreateTable
 CREATE TABLE "drivers" (
     "driver_id" SERIAL NOT NULL,
-    "full_name" VARCHAR(200) NOT NULL,
-    "phone" VARCHAR(20) NOT NULL,
+    "full_name" VARCHAR(100) NOT NULL,
+    "phone" VARCHAR(10) NOT NULL,
     "is_active" BOOLEAN NOT NULL DEFAULT true,
 
     CONSTRAINT "drivers_pkey" PRIMARY KEY ("driver_id")
@@ -109,8 +51,8 @@ CREATE TABLE "users" (
     "password_hash" VARCHAR(255) NOT NULL,
     "role" "UserRole" NOT NULL DEFAULT 'DRIVER',
     "driver_id" INTEGER,
-    "full_name" VARCHAR(200),
-    "email" VARCHAR(200),
+    "full_name" VARCHAR(100),
+    "email" VARCHAR(100),
     "is_active" BOOLEAN NOT NULL DEFAULT true,
     "last_login" TIMESTAMP(3),
 
@@ -128,8 +70,11 @@ CREATE TABLE "vehicles" (
     "year" INTEGER,
     "color" VARCHAR(50),
     "status" "VehicleStatus" NOT NULL DEFAULT 'READY',
-    "oil_change_interval_km" INTEGER,
+    "oil_interval_mineral_km" INTEGER,
+    "oil_interval_semi_synthetic_km" INTEGER,
+    "oil_interval_fully_synthetic_km" INTEGER,
     "tire_change_interval_km" INTEGER,
+    "is_active" BOOLEAN NOT NULL DEFAULT true,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "vehicles_pkey" PRIMARY KEY ("vehicle_id")
@@ -139,7 +84,8 @@ CREATE TABLE "vehicles" (
 CREATE TABLE "mileage_logs" (
     "mileage_id" SERIAL NOT NULL,
     "vehicle_id" INTEGER NOT NULL,
-    "record_month" DATE NOT NULL,
+    "record_date" DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "record_month" DATE,
     "mileage_start" INTEGER NOT NULL,
     "mileage_end" INTEGER NOT NULL,
     "distance_km" INTEGER,
@@ -151,12 +97,13 @@ CREATE TABLE "mileage_logs" (
 -- CreateTable
 CREATE TABLE "garages" (
     "garage_id" SERIAL NOT NULL,
-    "garage_name" VARCHAR(200) NOT NULL,
-    "phone" VARCHAR(20),
-    "address" VARCHAR(200),
-    "sub_district" VARCHAR(100),
-    "district" VARCHAR(100),
-    "province" VARCHAR(100),
+    "garage_name" VARCHAR(100) NOT NULL,
+    "specialization" "GarageSpecialization"[] DEFAULT ARRAY['GENERAL']::"GarageSpecialization"[],
+    "phone" VARCHAR(10),
+    "address" VARCHAR(50),
+    "sub_district" VARCHAR(50),
+    "district" VARCHAR(50),
+    "province" VARCHAR(50),
     "postal_code" VARCHAR(10),
     "is_active" BOOLEAN NOT NULL DEFAULT true,
 
@@ -174,12 +121,18 @@ CREATE TABLE "repair_requests" (
     "repair_type" "RepairType" NOT NULL DEFAULT 'GENERAL',
     "status" "RepairStatus" NOT NULL DEFAULT 'PENDING',
     "garage_id" INTEGER,
+    "estimated_cost" DECIMAL(10,2),
     "repair_start_date" DATE,
+    "estimated_end_date" DATE,
     "repair_end_date" DATE,
     "repair_detail" TEXT,
     "receipt_image" VARCHAR(500),
+    "parts_cost" DECIMAL(10,2),
+    "labor_cost" DECIMAL(10,2),
     "total_cost" DECIMAL(10,2),
     "note" TEXT,
+    "oil_grade" "OilGrade",
+    "is_tire_changed" BOOLEAN DEFAULT false,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "repair_requests_pkey" PRIMARY KEY ("request_id")
@@ -193,6 +146,8 @@ CREATE TABLE "maintenance_alerts" (
     "last_service_mileage" INTEGER NOT NULL,
     "next_service_mileage" INTEGER NOT NULL,
     "is_resolved" BOOLEAN NOT NULL DEFAULT false,
+    "remind_count" INTEGER NOT NULL DEFAULT 0,
+    "reminded_at" TIMESTAMP(3),
 
     CONSTRAINT "maintenance_alerts_pkey" PRIMARY KEY ("alert_id")
 );
