@@ -38,7 +38,7 @@
 │   ├── public/                # Static assets (logo.svg)
 │   └── src/
 │       ├── components/
-│       │   ├── ui/            # Reusable UI primitives (Modal, Skeleton, StatusBadge)
+│       │   ├── ui/            # Reusable UI primitives (BrandLogo, Modal, Skeleton, StatusBadge)
 │       │   └── maintenance/   # Domain components (MaintenanceForecastCard)
 │       ├── constants/         # Shared label & badge maps
 │       ├── layouts/           # Role-based layouts (Admin, Executive, Driver)
@@ -48,6 +48,7 @@
 │       └── utils/             # Shared formatters & Vitest unit tests
 └── server/
     ├── prisma/                # Prisma schema, migrations, and seed script
+    ├── prisma.config.js       # Prisma 7 CLI datasource config (DIRECT_URL / DATABASE_URL)
     └── src/
         ├── controllers/       # Route handlers
         ├── lib/               # Infrastructure clients (prisma, cloudinary, socket)
@@ -61,7 +62,7 @@
 ## วิธีการติดตั้งและรันในเครื่อง (Setup & Installation)
 
 ### สิ่งที่ต้องเตรียม (Prerequisites)
-- Node.js (เวอร์ชัน 18 ขึ้นไป)
+- Node.js (เวอร์ชัน 20.19 หรือ 22.12 ขึ้นไป)
 - PostgreSQL Database (หรือ Supabase)
 - บัญชี Cloudinary สำหรับจัดเก็บภาพใบเสร็จ
 
@@ -71,7 +72,7 @@
    cd server
    npm install
    ```
-2. คัดลอกไฟล์ `server/.env.example` เป็น `server/.env` และกรอกค่าที่จำเป็น:
+2. คัดลอกไฟล์ `server/.env.example` เป็น `server/.env` และกรอกค่าที่จำเป็น (สำหรับ Supabase ให้ใช้ **Transaction pooler** พอร์ต `6543` + `?pgbouncer=true` ใน `DATABASE_URL` และ **Session pooler** พอร์ต `5432` ใน `DIRECT_URL`):
    ```env
    DATABASE_URL="postgresql://username:password@localhost:5432/dbname?schema=public"
    DIRECT_URL="postgresql://username:password@localhost:5432/dbname?schema=public"
@@ -85,7 +86,7 @@
 3. รัน Prisma Migration และสร้างข้อมูลทดสอบ (Seed):
    ```bash
    npm run db:generate
-   npm run db:migrate
+   npx prisma migrate deploy   # ใช้ตอนตั้งฐานข้อมูลใหม่/Production (หรือ npm run db:migrate เมื่อแก้ไข schema ระหว่างพัฒนา)
    npm run db:seed
    ```
 4. รันเซิร์ฟเวอร์สำหรับพัฒนา:
